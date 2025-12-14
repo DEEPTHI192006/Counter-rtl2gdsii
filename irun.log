@@ -1,0 +1,52 @@
+irun(64): 15.20-s086: (c) Copyright 1995-2020 Cadence Design Systems, Inc.
+TOOL:	irun(64)	15.20-s086: Started on Dec 09, 2025 at 15:35:11 IST
+irun
+	counter.v
+	tb_counter.v
+	-access +rwc
+	-gui
+Recompiling... reason: file './tb_counter.v' is newer than expected.
+	expected: Tue Dec  9 15:32:21 2025
+	actual:   Tue Dec  9 15:34:19 2025
+irun: *W,WKWTLK: Waiting for a Exclusive lock on file '/home/xam/rtl2gds_rd/counter/INCA_libs/irun.lnx8664.15.20.nc/.nclib.lock'. pid:5873.
+file: tb_counter.v
+	module worklib.tb_counter:v
+		errors: 0, warnings: 0
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		tb_counter
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.counter:v <0x7289e39e>
+			streams:   2, words:   650
+		worklib.tb_counter:v <0x46452c2e>
+			streams:   5, words:  2441
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		             Instances  Unique
+		Modules:             2       2
+		Registers:           4       4
+		Scalar wires:        3       -
+		Vectored wires:      1       -
+		Always blocks:       2       2
+		Initial blocks:      1       1
+		Pseudo assignments:  3       3
+	Writing initial simulation snapshot: worklib.tb_counter:v
+
+-------------------------------------
+Relinquished control to SimVision...
+ncsim> 
+ncsim> source /home/install/INCISIVE152/tools/inca/files/ncsimrc
+ncsim> database -open waves -into waves.shm -default
+Created default SHM database waves
+ncsim> probe -create -shm tb_counter.clk tb_counter.count tb_counter.m tb_counter.rst
+Created probe 1
+ncsim> run
+Simulation stopped via $stop(1) at time 320 NS + 0
+ncsim> ^C
+ncsim> exit
+...Regained control from SimVision
+-------------------------------------
+TOOL:	irun(64)	15.20-s086: Exiting on Dec 09, 2025 at 15:58:09 IST  (total: 00:22:58)

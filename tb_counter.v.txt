@@ -1,0 +1,22 @@
+tb_cpunter();
+reg clk,rst,m;
+wire [3:0]count;
+
+counter dut(clk,rst,m,count);
+intial
+begin
+rst=1'b0;
+clk=1'b0;
+#10;
+
+rst=1'b1;
+m=1;
+#100;
+
+m=0;
+#100;
+$stop();
+
+end
+always #5 clk=~clk;
+endmodule
